@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Kryptokury
 
-## Getting Started
+Jednostránkový web [www.kryptokury.cz](https://www.kryptokury.cz): rámeček s textem, obrázek citadely a video. Postavený na Next.js (App Router) a Tailwind CSS 3.
 
-First, run the development server:
+## Sestavení
+
+Potřeba je Node.js 24 (`engines.node`) a přístup k síti, protože písmo Inter se při sestavení stahuje z Google Fonts (`next/font/google`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Výsledek je ve složce `out/`. Náhled bez přepisu adres:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+python3 -m http.server -d out 3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Vývojový server: `npm run dev`. Kontrola kódu: `npm run lint` (ESLint s `eslint.config.mjs`).
 
-## Learn More
+## Statický export
 
-To learn more about Next.js, take a look at the following resources:
+Web se sestavuje jako statický export (`output: "export"` v `next.config.mjs`) a nepotřebuje server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- žádný middleware ani serverový kód,
+- žádná optimalizace obrázků na serveru (`images.unoptimized`), `/citadel.jpg` se servíruje tak, jak je v `public/`,
+- `trailingSlash: true`, takže případné další stránky vzniknou jako `stranka/index.html`; hlavní stránka je `out/index.html`, chybová stránka `out/404.html`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+Soubory v `public/` se kopírují do `out/` beze změny. `public/sessions-background-sharedworker.js` je cizí soubor pro zkoušku: jeho adresa ani obsah se nemění.
 
-## Deploy on Vercel
+## Nasazení
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Zatím nasazuje Vercel po sloučení do `master`. Nasazení na bunny.net přijde samostatně.

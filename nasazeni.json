@@ -1,0 +1,17 @@
+{
+  "_poznamka": "Nasazení statického exportu na bunny.net. Čte ho kontrola nasazení (kr-kontrola z repozitáře iot): co musí sestavení obsahovat a co se po nasazení ověří. Vercel soubor nepoužívá.",
+  "vystup": "out",
+  "povinne": [
+    "index.html",
+    "404.html",
+    "citadel.jpg",
+    "favicon.ico",
+    "videos/raptors1.mp4",
+    "videos/raptors2.mp4",
+    "sessions-background-sharedworker.js"
+  ],
+  "min_souboru": 25,
+  "max_velikost_mb": 50,
+  "adresy": null,
+  "domeny": []
+}
