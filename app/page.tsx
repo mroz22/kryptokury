@@ -16,7 +16,8 @@ export default function Home() {
             alt="kryptokury v citadele"
             width={512}
             height={512}
-            priority
+            preload
+            fetchPriority="high"
           />
         </div>
       </div>
